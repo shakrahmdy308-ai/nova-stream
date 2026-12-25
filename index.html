@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Nova Stream | پلتفرم اشتراک ویدیو</title>
+<style>
+:root{--p:#ff0055;--bg:#09090b;--s:#18181b;--sh:#27272a;--t:#fff;--tm:#a1a1aa;--b:#27272a;--g:#f59e0b}
+body.light{--bg:#f8fafc;--s:#fff;--sh:#f1f5f9;--t:#0f172a;--tm:#64748b;--b:#e2e8f0}
+*{box-sizing:border-box;margin:0;padding:0;font-family:Tahoma,sans-serif}
+body{background:var(--bg);color:var(--t);transition:.3s}
+header{background:var(--s);padding:12px 18px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--b);position:sticky;top:0;z-index:99;flex-wrap:wrap;gap:10px}
+.logo{font-size:20px;font-weight:900;color:var(--p);display:flex;align-items:center;gap:8px;cursor:pointer}
+.logo span{background:linear-gradient(45deg,#ff0055,#7c3aed);color:#fff;padding:2px 8px;border-radius:6px;font-size:14px}
+.sbar{display:flex;flex:1;max-width:450px}
+.sbar input{width:100%;padding:8px 14px;border:1px solid var(--b);background:var(--bg);color:var(--t);border-radius:0 20px 20px 0;outline:none}
+.sbar button{padding:8px 18px;background:var(--p);color:#fff;border:none;border-radius:20px 0 0 20px;cursor:pointer;font-weight:bold}
+.acts{display:flex;gap:6px}
+.btn{padding:7px 12px;border-radius:8px;border:none;cursor:pointer;font-weight:bold;font-size:12px}
+.b-th{background:var(--sh);color:var(--t);border:1px solid var(--b)}
+.b-vip{background:linear-gradient(135deg,#f59e0b,#d97706);color:#fff}
+.b-up{background:linear-gradient(45deg,#ff0055,#7c3aed);color:#fff}
+.cats{background:var(--s);padding:10px 18px;display:flex;gap:8px;overflow-x:auto;border-bottom:1px solid var(--b)}
+.cbtn{padding:6px 14px;background:var(--sh);color:var(--t);border-radius:18px;border:1px solid var(--b);cursor:pointer;font-size:12px;white-space:nowrap}
+.cbtn.act{background:var(--p);color:#fff;border-color:var(--p)}
+.ad{max-width:1200px;margin:12px auto;background:var(--s);border:1px dashed var(--tm);border-radius:8px;padding:12px;text-align:center;color:var(--tm);font-size:12px}
+.wrap{max-width:1200px;margin:0 auto;padding:14px}
+.pbox{display:none;background:var(--s);padding:16px;border-radius:12px;margin-bottom:20px;border:1px solid var(--b)}
+.vc{position:relative;padding-bottom:56.25%;height:0;overflow:hidden;border-radius:8px;background:#000}
+.vc iframe{position:absolute;top:0;left:0;width:100%;height:100%;border:0}
+.ph{margin-top:12px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;padding-bottom:12px;border-bottom:1px solid var(--b)}
+.ph h2{font-size:17px}
+.abtn{background:var(--sh);color:var(--t);border:1px solid var(--b);padding:6px 12px;border-radius:16px;cursor:pointer;font-size:12px}
+.csec{margin-top:12px}
+.cform{display:flex;gap:8px;margin:8px 0 12px}
+.cform input{flex:1;padding:8px;border-radius:6px;border:1px solid var(--b);background:var(--bg);color:var(--t)}
+.clist{list-style:none;display:flex;flex-direction:column;gap:6px}
+.citem{background:var(--bg);padding:8px 12px;border-radius:6px;font-size:12px;border:1px solid var(--b)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
+.card{background:var(--s);border-radius:10px;overflow:hidden;border:1px solid var(--b);cursor:pointer;transition:.2s}
+.card:hover{transform:translateY(-4px);border-color:var(--p)}
+.th{position:relative;width:100%;height:150px;background:#000}
+.th img{width:100%;height:100%;object-fit:cover}
+.bv{position:absolute;top:8px;right:8px;background:var(--g);color:#000;padding:2px 8px;border-radius:5px;font-size:10px;font-weight:bold}
+.bh{position:absolute;bottom:6px;left:6px;background:rgba(0,0,0,.8);color:#fff;padding:2px 5px;border-radius:4px;font-size:10px}
+.cb{padding:12px}
+.ct{font-size:14px;font-weight:bold;margin-bottom:6px;line-height:1.4}
+.cm{font-size:11px;color:var(--tm);display:flex;justify-content:space-between}
+.mod{display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,.75);justify-content:center;align-items:center;z-index:200}
+.mbox{background:var(--s);color:var(--t);padding:20px;border-radius:12px;width:90%;max-width:400px;text-align:center;border:1px solid var(--b)}
+.mbox h3{margin-bottom:10px;color:var(--p)}
+.mbox input,.mbox select{width:100%;padding:10px;margin:6px 0;border:1px solid var(--b);background:var(--bg);color:var(--t);border-radius:6px}
+.pinfo{background:rgba(245,158,11,.15);border:1px solid var(--g);padding:10px;border-radius:6px;margin:10px 0;font-size:12px;line-height:1.6}
+</style>
+</head>
+<body>
+<header>
+<div class="logo" onclick="location.reload()"><span>▶</span> NOVA STREAM</div>
+<div class="sbar"><input id="q" placeholder="Search... | جستجو..." onkeyup="srch()"><button onclick="srch()">جستجو</button></div>
+<div class="acts"><button class="btn b-th" onclick="thm()" id="tbtn">☀️ روز</button><button class="btn b-vip" onclick="om('vm')">👑 VIP</button><button class="btn b-up" onclick="om('um')">+ آپلود</button></div>
+</header>
+<div class="cats">
+<button class="cbtn act" onclick="fc('همه',this)">🔥 ترند جهانی</button>
+<button class="cbtn" onclick="fc('فیلم و سریال',this)">🎬 فیلم و سریال</button>
+<button class="cbtn" onclick="fc('موسیقی',this)">🎵 موسیقی</button>
+<button class="cbtn" onclick="fc('آموزشی',this)">📚 آموزشی</button>
+<button class="cbtn" onclick="fc('هوش مصنوعی',this)">🤖 هوش مصنوعی</button>
+</div>
+<div class="ad">📢 <strong>Ad Space:</strong> جایگاه بنر تبلیغاتی دلاری (Adsterra / PropellerAds)</div>
+<div class="wrap">
+<div class="pbox" id="pb">
+<div class="vc"><iframe id="vf" src="" allowfullscreen></iframe></div>
+<div class="ph"><h2 id="vt">عنوان</h2><div><button class="abtn" onclick="lk()">❤️ پسندیدم (<span id="lc">520</span>)</button> <button class="abtn" onclick="sh()">🔗 اشتراک</button></div></div>
+<div class="csec"><h4>💬 نظرات کاربران</h4><div class="cform"><input id="ci" placeholder="نظر بنویسید..."><button class="btn b-up" onclick="ac()">ارسال</button></div><ul class="clist" id="cl"><li class="citem"><strong>Alex:</strong> Amazing streaming quality!</li></ul></div>
+</div>
+<div class="grid" id="vg"></div>
+</div>
+<div class="ad">💰 <strong>Bottom Banner Ad:</strong> فضای تبلیغاتی پایین صفحه</div>
+<div class="mod" id="vm"><div class="mbox"><h3>👑 Nova Stream VIP</h3><p style="font-size:12px;color:var(--tm)">دسترسی نامحدود به تمام فیلم‌های ویژه بدون تبلیغات</p><div class="pinfo"><strong>اشتراک ماهانه: ۲۰۰ افغانی یا ۳ تتر</strong><br>شماره حساب‌پی (HesabPay): <b>0770013105</b></div><input id="vc" placeholder="کد VIP (تست: VIP2026)"><button class="btn b-vip" style="width:100%" onclick="av()">فعال‌سازی</button><button class="btn b-th" style="width:100%;margin-top:6px" onclick="cm('vm')">بستن</button></div></div>
+<div class="mod" id="um"><div class="mbox"><h3>➕ انتشار ویدیو</h3><input id="nt" placeholder="عنوان ویدیو"><input id="nl" placeholder="لینک کامل یوتیوب"><select id="nc"><option value="فیلم و سریال">فیلم و سریال</option><option value="موسیقی">موسیقی</option><option value="آموزشی">آموزشی</option><option value="هوش مصنوعی">هوش مصنوعی</option></select><select id="nv"><option value="false">رایگان برای همه</option><option value="true">فقط اعضای VIP</option></select><button class="btn b-up" style="width:100%" onclick="sv()">انتشار</button><button class="btn b-th" style="width:100%;margin-top:6px" onclick="cm('um')">انصراف</button></div></div>
+<script>
+const ytImg = "https://i.ytimg" + ".com/vi/";
+const ytEmb = "https://www.youtube" + ".com/embed/";
+let vip=false;
+let dv=[
+  {id:1,t:"4K Nature Documentary | مستند حیات وحش",y:"LXb3EKWsInQ",c:"آموزشی",w:"12.4K",v:false},
+  {id:2,t:"Big Buck Bunny Full HD (VIP)",y:"aqz-KE-bpKQ",c:"فیلم و سریال",w:"48.1K",v:true},
+  {id:3,t:"Lofi Hip Hop Beats | موسیقی آرامش‌بخش",y:"5qap5aO4i9A",c:"موسیقی",w:"95.5K",v:false},
+  {id:4,t:"Future of AI 2026 | هوش مصنوعی",y:"ysz5S6PUM-U",c:"هوش مصنوعی",w:"19.9K",v:false}
+];
+let vs=JSON.parse(localStorage.getItem('ns_v'))||dv;
+
+function rv(l){
+  const g=document.getElementById('vg');
+  g.innerHTML='';
+  l.forEach(x=>{
+    g.innerHTML+='<div class="card" onclick="pv('+x.id+')"><div class="th"><img src="'+ytImg+x.y+'/hqdefault.jpg">'+(x.v?'<span class="bv">👑 VIP</span>':'')+'<span class="bh">1080p HD</span></div><div class="cb"><div class="ct">'+x.t+'</div><div class="cm"><span>'+x.c+'</span><span>'+x.w+' views</span></div></div></div>';
+  });
+}
+
+function pv(id){
+  const x=vs.find(i=>i.id===id);
+  if(x.v&&!vip){alert("مخصوص اعضای VIP است!");om('vm');return;}
+  document.getElementById('pb').style.display='block';
+  document.getElementById('vf').src=ytEmb+x.y+'?autoplay=1';
+  document.getElementById('vt').innerText=x.t;
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function sv(){
+  const t=document.getElementById('nt').value.trim(),r=document.getElementById('nl').value.trim(),c=document.getElementById('nc').value,v=document.getElementById('nv').value==='true';
+  if(!t||!r){alert("عنوان و لینک را وارد کنید");return;}
+  let y=r;
+  if(y.includes('v='))y=y.split('v=')[1].split('&')[0];
+  else if(y.includes('youtu.be/'))y=y.split('youtu.be/')[1].split('?')[0];
+  vs.unshift({id:Date.now(),t:t,y:y,c:c,w:"New",v:v});
+  localStorage.setItem('ns_v',JSON.stringify(vs));
+  rv(vs);
+  cm('um');
+}
+
+function fc(c,b){document.querySelectorAll('.cbtn').forEach(i=>i.classList.remove('act'));b.classList.add('act');rv(c==='همه'?vs:vs.filter(i=>i.c===c));}
+function srch(){const q=document.getElementById('q').value.toLowerCase();rv(vs.filter(i=>i.t.toLowerCase().includes(q)));}
+function lk(){const e=document.getElementById('lc');e.innerText=parseInt(e.innerText)+1;}
+function ac(){const i=document.getElementById('ci');if(!i.value.trim())return;const l=document.createElement('li');l.className='citem';l.innerHTML='<strong>Guest:</strong> '+i.value;document.getElementById('cl').prepend(l);i.value='';}
+function sh(){navigator.clipboard.writeText(window.location.href);alert("لینک کپی شد!");}
+function av(){const c=document.getElementById('vc').value.trim();if(c==="VIP2026"||c.length>=4){vip=true;alert("اشتراک VIP فعال شد!");cm('vm');}else alert("کد تست: VIP2026");}
+function thm(){document.body.classList.toggle('light');document.getElementById('tbtn').innerText=document.body.classList.contains('light')?"🌙 شب":"☀️ روز";}
+function om(i){document.getElementById(i).style.display='flex';}
+function cm(i){document.getElementById(i).style.display='none';}
+rv(vs);
+</script>
+</body>
+</html>
+
