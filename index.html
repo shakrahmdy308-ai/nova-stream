@@ -345,6 +345,7 @@ function cm(i){document.getElementById(i).style.display='none';}
 
 injectAds();renderTop();rv(vs);
 fetchAutoVideos("فیلم سینمایی دوبله فارسی کامل","فیلم و سریال",false);
+  if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js');}
 </script>
 </body>
 </html>
