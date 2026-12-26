@@ -289,11 +289,33 @@ function shareTG(){
   window.open("https://t."+"me/share/url?url="+encodeURIComponent(window.location.href)+"&text="+encodeURIComponent("🎬 "+t),"_blank");
 }
 
+const YT_KEY="AIzaSyBCkhLQuwHFrsaf89YKaFsZMslVekDf4XI";
+async function fetchAutoVideos(query,cat="فیلم و سریال",append=false){
+  if(!append) document.getElementById('vg').innerHTML='<div style="grid-column:1/-1;text-align:center;padding:30px;color:#38bdf8">⏳ در حال بارگذاری از آرشیو جهانی...</div>';
+  try{
+    const api="https://googleapis.com"+"/youtube/v3/search?part=snippet&type=video&maxResults=16&q="+encodeURIComponent(query)+"&key="+YT_KEY;
+    const res=await fetch(api);
+    const data=await res.json();
+    if(data.items&&data.items.length>0){
+      const list=data.items.map(i=>({
+        id:i.id.videoId,
+        t:i.snippet.title,
+        c:cat,
+        v:"New",
+        thumb:i.snippet.thumbnails.high?i.snippet.thumbnails.high.url:i.snippet.thumbnails.default.url
+      }));
+      vs=append?[...vs,...list]:list;
+      rv(vs);
+      return;
+    }
+  }catch(e){}
+  if(!append){vs=baseVideos;rv(vs);}
+}
+let st;
 function liveSearch(){
+  clearTimeout(st);
   const q=document.getElementById('q').value.trim();
-  if(!q){rv(vs);return;}
-  const local=vs.filter(x=>x.t.toLowerCase().includes(q.toLowerCase()));
-  if(local.length>0){rv(local);return;}
+  if(!q){fetchAutoVideos(lang==="fa"?"فیلم سینمایی دوبله فارسی جدید":"Full Action Movie English HD");return;}
   const yt=q.match(/(?:v=|youtu\.be\/|embed\/|shorts\/)([a-zA-Z0-9_-]{11})/);
   if(yt){
     document.getElementById('pb').style.display='block';
@@ -318,7 +340,7 @@ function liveSearch(){
     startAdCycle();
     return;
   }
-  alert(lang==="fa"?"نام فیلم در آرشیو نبود؛ لینک فیلم را از یوتیوب، آپارات یا هر سایت دانلود فیلم کپی و اینجا پیست کنید تا مستقیم پخش شود!":"Paste any video or MP4 link from YouTube, Aparat, or movie sites to watch directly inside Nova Stream!");
+  st=setTimeout(()=>{fetchAutoVideos(q,curCat==="همه"?"فیلم و سریال":curCat,false);},500);
 }
 function loadMore(){
   page++;
