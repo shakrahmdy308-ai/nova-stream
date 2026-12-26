@@ -293,7 +293,11 @@ const YT_KEY="AIzaSyBCkhLQuwHFrsaf89YKaFsZMslVekDf4XI";
 async function fetchAutoVideos(query,cat="فیلم و سریال",append=false){
   if(!append) document.getElementById('vg').innerHTML='<div style="grid-column:1/-1;text-align:center;padding:30px;color:#38bdf8">⏳ در حال بارگذاری از آرشیو جهانی...</div>';
   try{
-    const api="https:/www./googleapis.com"+"/youtube/v3/search?part=snippet&type=video&maxResults=16&q="+encodeURIComponent(query)+"&key="+YT_KEY;
+    async function fetchAutoVideos(query,cat="فیلم و سریال",append=false){
+  if(!append) document.getElementById('vg').innerHTML='<div style="grid-column:1/-1;text-align:center;padding:30px;color:#38bdf8">⏳ در حال بارگذاری...</div>';
+  try{
+    const host="www."+"googleapis.com";
+    const api="https://"+host+"/youtube/v3/search?part=snippet&type=video&maxResults=16&q="+encodeURIComponent(query)+"&key="+YT_KEY;
     const res=await fetch(api);
     const data=await res.json();
     if(data.items&&data.items.length>0){
@@ -307,6 +311,8 @@ async function fetchAutoVideos(query,cat="فیلم و سریال",append=false){
       vs=append?[...vs,...list]:list;
       rv(vs);
       return;
+    }else if(data.error){
+      alert("YouTube API Error: "+data.error.message);
     }
   }catch(e){}
   if(!append){vs=baseVideos;rv(vs);}
