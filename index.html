@@ -290,7 +290,12 @@ function shareTG(){
 function liveSearch(){
   const q=document.getElementById('q').value.trim();
   if(!q){rv(vs);return;}
-  fetchAutoVideos(q,"فیلم و سریال",false);
+  document.getElementById('pb').style.display='block';
+  document.getElementById('midAd').style.display='none';
+  document.getElementById('vf').src=ytEmb+"?listType=search&list="+encodeURIComponent(q)+"&autoplay=1";
+  document.getElementById('vt').innerText=(lang==="fa"?"نتیجه جستجو: ":"Search: ")+q;
+  window.scrollTo({top:0,behavior:'smooth'});
+  startAdCycle();
 }
 
 function loadMore(){
