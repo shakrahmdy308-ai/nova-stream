@@ -290,13 +290,11 @@ function shareTG(){
 function liveSearch(){
   const q=document.getElementById('q').value.trim();
   if(!q){rv(vs);return;}
-  document.getElementById('pb').style.display='block';
-  document.getElementById('midAd').style.display='none';
-  document.getElementById('vf').src=ytEmb+"?listType=search&list="+encodeURIComponent(q)+"&autoplay=1";
-  document.getElementById('vt').innerText=(lang==="fa"?"نتیجه جستجو: ":"Search: ")+q;
-  window.scrollTo({top:0,behavior:'smooth'});
-  startAdCycle();
+  const local=vs.filter(x=>x.t.toLowerCase().includes(q.toLowerCase()));
+  if(local.length>0){rv(local);return;}
+  window.open("https://www.youtube."+"com/results?search_query="+encodeURIComponent(q),"_blank");
 }
+
 
 function loadMore(){
   page++;
