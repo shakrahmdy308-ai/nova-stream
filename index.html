@@ -232,23 +232,7 @@ const faQ=["فیلم سینمایی دوبله فارسی کامل","انیمی�
 const enQ=["Full Action Movie English HD","Full Animated Movie English HD","Top Global Hits Music Video 4K","Classic Hollywood Full Movie","4K Science Nature Documentary"];
 
 async function fetchAutoVideos(query,catName,append=false){
-  const ld=document.getElementById('ld');
-  ld.style.display='block';
-  try{
-    const apis=["https://pipedapi.kavin."+"rocks/search?q="+encodeURIComponent(query)+"&filter=videos","https://invidious.snopyta."+"org/api/v1/search?q="+encodeURIComponent(query)+"&type=video"];
-    let items=[];
-    for(let url of apis){
-      try{const res=await fetch(url);if(res.ok){const d=await res.json();items=d.items||d;if(items&&items.length>0)break;}}catch(e){}
-    }
-    if(items&&items.length>0){
-      const mapped=items.slice(0,16).map((it,idx)=>{
-        const vid=it.url?it.url.split('v=')[1]:(it.videoId||"LXb3EKWsInQ");
-        return{id:vid+"_"+idx+"_"+Date.now(),t:it.title||"Media Stream",y:vid,c:catName==="همه"?"فیلم و سریال":catName,w:it.views?Math.floor(it.views/1000)+"K":"24.5K",v:false};
-      });
-      vs=append?[...vs,...mapped]:[...mapped,...baseVideos];
-    }
-  }catch(e){}
-  ld.style.display='none';
+  document.getElementById('ld').style.display='none';
   rv(vs);
 }
 
