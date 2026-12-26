@@ -290,9 +290,7 @@ function shareTG(){
 }
 
 const YT_KEY="AIzaSyBCkhLQuwHFrsaf89YKaFsZMslVekDf4XI";
-async function fetchAutoVideos(query,cat="فیلم و سریال",append=false){
-  if(!append) document.getElementById('vg').innerHTML='<div style="grid-column:1/-1;text-align:center;padding:30px;color:#38bdf8">⏳ در حال بارگذاری از آرشیو جهانی...</div>';
-  try{
+
     async function fetchAutoVideos(query,cat="فیلم و سریال",append=false){
   if(!append) document.getElementById('vg').innerHTML='<div style="grid-column:1/-1;text-align:center;padding:30px;color:#38bdf8">⏳ در حال بارگذاری...</div>';
   try{
