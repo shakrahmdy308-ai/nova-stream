@@ -7,9 +7,9 @@
   "theme_color": "#e11d48",
   "icons": [
     {
-      "src": "data:image/svg+xml,%3Csvg xmlns='http://w3.org' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='100' fill='%23e11d48'/%3E%3Cpolygon points='190,140 380,256 190,372' fill='%23ffffff'/%3E%3C/svg%3E",
+      "src": "file_000000002d849211ab74be3b0ac16c6d.png",
       "sizes": "512x512",
-      "type": "image/svg+xml"
+      "type": "image/png"
     }
   ]
 }
