@@ -293,7 +293,7 @@ const YT_KEY="AIzaSyBCkhLQuwHFrsaf89YKaFsZMslVekDf4XI";
 async function fetchAutoVideos(query,cat="فیلم و سریال",append=false){
   if(!append) document.getElementById('vg').innerHTML='<div style="grid-column:1/-1;text-align:center;padding:30px;color:#38bdf8">⏳ در حال بارگذاری از آرشیو جهانی...</div>';
   try{
-    const api="https://googleapis.com"+"/youtube/v3/search?part=snippet&type=video&maxResults=16&q="+encodeURIComponent(query)+"&key="+YT_KEY;
+    const api="https:/www./googleapis.com"+"/youtube/v3/search?part=snippet&type=video&maxResults=16&q="+encodeURIComponent(query)+"&key="+YT_KEY;
     const res=await fetch(api);
     const data=await res.json();
     if(data.items&&data.items.length>0){
