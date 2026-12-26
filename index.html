@@ -294,10 +294,32 @@ function liveSearch(){
   if(!q){rv(vs);return;}
   const local=vs.filter(x=>x.t.toLowerCase().includes(q.toLowerCase()));
   if(local.length>0){rv(local);return;}
-  window.open("https://www.youtube."+"com/results?search_query="+encodeURIComponent(q),"_blank");
+  const yt=q.match(/(?:v=|youtu\.be\/|embed\/|shorts\/)([a-zA-Z0-9_-]{11})/);
+  if(yt){
+    document.getElementById('pb').style.display='block';
+    document.getElementById('midAd').style.display='none';
+    document.querySelector('.vc').innerHTML='<iframe id="vf" src="'+ytEmb+yt[1]+'?autoplay=1" allowfullscreen style="position:absolute;top:0;left:0;width:100%;height:100%;border:0"></iframe>';
+    document.getElementById('vt').innerText="Nova Stream Player";
+    window.scrollTo({top:0,behavior:'smooth'});
+    startAdCycle();
+    return;
+  }
+  if(q.startsWith("http")){
+    document.getElementById('pb').style.display='block';
+    document.getElementById('midAd').style.display='none';
+    const vc=document.querySelector('.vc');
+    if(/\.(mp4|webm|m3u8)(\?|$)/i.test(q)){
+      vc.innerHTML='<video src="'+q+'" controls autoplay style="position:absolute;top:0;left:0;width:100%;height:100%;background:#000"></video>';
+    }else{
+      vc.innerHTML='<iframe src="'+q+'" allowfullscreen style="position:absolute;top:0;left:0;width:100%;height:100%;border:0"></iframe>';
+    }
+    document.getElementById('vt').innerText=lang==="fa"?"پخش مستقیم در نوا استریم":"Nova Stream Direct Player";
+    window.scrollTo({top:0,behavior:'smooth'});
+    startAdCycle();
+    return;
+  }
+  alert(lang==="fa"?"نام فیلم در آرشیو نبود؛ لینک فیلم را از یوتیوب، آپارات یا هر سایت دانلود فیلم کپی و اینجا پیست کنید تا مستقیم پخش شود!":"Paste any video or MP4 link from YouTube, Aparat, or movie sites to watch directly inside Nova Stream!");
 }
-
-
 function loadMore(){
   page++;
   if(curCat==='موسیقی'){fetchAutoVideos(musicQ[page%musicQ.length],"موسیقی",true);return;}
