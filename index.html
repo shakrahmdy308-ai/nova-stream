@@ -98,6 +98,7 @@ body{background:var(--bg);color:var(--t);transition:.3s}
   <div class="pbox" id="pb">
     <div class="vc">
       <iframe id="vf" src="" allowfullscreen></iframe>
+        <div id="novaCover" onclick="this.style.display='none';let f=document.getElementById('vf');if(f.src)f.src+=(f.src.includes('?')?'&':'?')+'autoplay=1'" style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;cursor:pointer;z-index:10"><div style="width:68px;height:48px;background:linear-gradient(135deg,#e11d48,#f59e0b);border-radius:14px;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 20px rgba(225,29,72,.6)"><div style="width:0;height:0;border-top:10px solid transparent;border-bottom:10px solid transparent;border-left:18px solid #fff;margin-left:4px"></div></div></div>
       <div class="ad-ov" id="midAd">
         <div class="ad-ov-box">
           <p id="adMsg" style="font-size:12px;color:var(--g);margin-bottom:8px">📢 تبلیغ اسپانسر (برای حذف تبلیغات اشتراک VIP تهیه کنید)</p>
