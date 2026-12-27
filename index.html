@@ -171,7 +171,7 @@ const ytImg="https://i.ytimg."+"com/vi/";
 let vip=false,page=1,curCat="همه",adTimer=null,lang="fa",deferredPrompt=null;
 
 window.addEventListener('beforeinstallprompt',(e)=>{e.preventDefault();deferredPrompt=e;});
-window.addEventListener('blur',()=>{setTimeout(()=>{if(document.activeElement===document.getElementById('vf'))document.getElementById('novaCover').style.display='none'},100)});
+document.querySelector('.vc').addEventListener('pointerdown',()=>{document.getElementById('novaCover').style.display='none'},true);
 function installApp(){
   if(deferredPrompt){deferredPrompt.prompt();deferredPrompt=null;}
   else{alert(lang==="fa"?"از منوی سه نقطه مرورگر (بالا سمت راست) گزینه «افزودن به صفحه اصلی» را بزنید تا آیکون Nova Stream روی گوشی نصب شود!":"Tap browser menu (⋮) and select 'Add to Home screen'!");}
