@@ -308,11 +308,11 @@ function dlVideo() {
 
   if (iframe && iframe.src && iframe.src.includes('youtube.com')) {
     const vidId = iframe.src.split('embed/')[1].split('?')[0];
-    window.open('https://ssyoutube.com' + vidId, '_blank');
+        window.open('https://ssyoutube.com' + '/watch?v=' + vidId, '_blank');
     return;
   }
 
-  window.open('https://google.com' + encodeURIComponent('دانلود فیلم ' + title), '_blank');
+    window.open('https://google.com' + '/search?q=' + encodeURIComponent('دانلود فیلم ' + title), '_blank');
 }
 const YT_KEY="AIzaSyAQo46m4JGMGvPBp3BeFH00_BjIGH-FQsc";
 
