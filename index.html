@@ -291,7 +291,29 @@ function shareTG(){
   const t=document.getElementById('vt').innerText||"NOVA STREAM";
   window.open("https://t."+"me/share/url?url="+encodeURIComponent(window.location.href)+"&text="+encodeURIComponent("🎬 "+t),"_blank");
 }
+function dlVideo() {
+  const title = document.getElementById('vt').innerText || "NOVA STREAM";
+  const iframe = document.getElementById('vf');
+  const directVid = document.querySelector('#vc video');
 
+  if (directVid && directVid.src) {
+    const a = document.createElement('a');
+    a.href = directVid.src;
+    a.download = title + ".mp4";
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    return;
+  }
+
+  if (iframe && iframe.src && iframe.src.includes('youtube.com')) {
+    const vidId = iframe.src.split('embed/')[1].split('?')[0];
+    window.open('https://ssyoutube.com' + vidId, '_blank');
+    return;
+  }
+
+  window.open('https://google.com' + encodeURIComponent('دانلود فیلم ' + title), '_blank');
+}
 const YT_KEY="AIzaSyAQo46m4JGMGvPBp3BeFH00_BjIGH-FQsc";
 
     async function fetchAutoVideos(query,cat="فیلم و سریال",append=false){
